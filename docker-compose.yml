@@ -1,0 +1,14 @@
+services:
+  android-dev:
+    build: .
+    container_name: android-dev
+    volumes:
+      - ./app:/workspace          # Tu código fuente
+      - android-gradle:/root/.gradle  # Cache de Gradle (builds más rápidos)
+    working_dir: /workspace
+    stdin_open: true
+    tty: true
+    command: tail -f /dev/null    # Mantiene el contenedor activo
+
+volumes:
+  android-gradle:
